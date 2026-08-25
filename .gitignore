@@ -1,0 +1,19 @@
+# Source code is confidential and never belongs in this repo.
+*.py
+*.cpp
+*.hpp
+*.h
+*.ino
+src/
+ros2_ws/
+
+# Recordings and weights
+*.db3
+*.bag
+*.mp4
+*.pt
+*.onnx
+
+__pycache__/
+.DS_Store
+Thumbs.db
