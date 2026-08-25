@@ -84,6 +84,49 @@ Five recorded ACC runs, following a lead vehicle and closing to a gap.
 
 Per-run plots for all ten runs are in [`results/plots/`](results/plots/).
 
+
+---
+
+## The system running
+
+**AEB panel — BEV radar and camera, side by side.** Left is the bird's-eye view
+built from radar tracks fused with camera detections. Right is the forward camera
+with ego speed and the current threat state. This is the view used to debug the
+whole stack.
+
+![AEB panel](results/media/aeb_panel.gif)
+
+| Forward camera during an AEB event | Oval track, point of view |
+|---|---|
+| ![camera](results/media/aeb_camera_view.gif) | ![oval](results/media/oval_track_pov.gif) |
+
+---
+
+## Per-run analysis
+
+Every run produces the same plot set automatically, so runs are comparable
+rather than described.
+
+| | |
+|---|---|
+| ![speed and brake](results/plots/aebrun_SpeedBrake.png) | ![deceleration profile](results/plots/aebrun_DecelProfile.png) |
+| Speed against brake command | Deceleration profile through the stop |
+| ![bird's eye](results/plots/aebrun_BEV.png) | ![distance](results/plots/aebrun_DistTime.png) |
+| Bird's-eye trajectory with the target | Range to target over time |
+
+## Brake calibration
+
+The feedforward brake map was not tuned by hand. A sweep was run across brake
+values at each speed, the steady deceleration was measured for each, and the
+resulting curve was inverted into a lookup.
+
+| | |
+|---|---|
+| ![calibration iterations](results/plots/calib_iterations.png) | ![deceleration curve](results/plots/calib_decel_curve.png) |
+| Every calibration iteration | Fitted deceleration against brake value |
+
+![brake trend](results/plots/calib_brake_trend.png)
+
 ---
 
 ## Validation
